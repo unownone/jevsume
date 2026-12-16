@@ -1,3 +1,4 @@
+import { receiveResume } from "./jobos.ts";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { SectionBand } from "./PageOverlay.tsx";
 import { streamReview } from "../lib/api.ts";
@@ -60,6 +61,8 @@ export default function StudioApp() {
   const [liveScore, setLiveScore] = useState<StudioScore | null>(null);
   const noteRef = useRef<HTMLDivElement>(null);
   const markRef = useRef(1);
+  const [importing, setImporting] = useState(() => new URLSearchParams(window.location.hash.slice(1)).has("jobos"));
+  const autoReview = useRef(false);
   const glyphsRef = useRef<GlyphBox[]>([]);
   const isNarrowRef = useRef(false);
   const jobTargetRef = useRef(jobTarget);
@@ -109,6 +112,10 @@ export default function StudioApp() {
   const onGlyphs = useCallback((next: GlyphBox[]) => {
     setGlyphs(next);
     const flat = flattenGlyphs(next);
+    if (autoReview.current && !flat.text.trim()) {
+      autoReview.current = false;
+      setError("No readable text found. Upload a PDF with selectable text.");
+    }
     setResumeText(flat.text);
     setLedger(flat.ledger);
   }, []);
@@ -134,6 +141,7 @@ export default function StudioApp() {
 
   const loadBuffer = useCallback(async (buffer: ArrayBuffer, name: string, next: Scene = "loaded") => {
     setError(null);
+    autoReview.current = false;
     setData(buffer);
     setFilename(name);
     setScene(next);
@@ -160,11 +168,22 @@ export default function StudioApp() {
   );
 
   useEffect(() => {
+    if (importing) {
+      return receiveResume((pdf, name) => {
+        setJobTarget(EMPTY_JOB_TARGET);
+        void loadBuffer(pdf, name);
+        autoReview.current = true;
+        setImporting(false);
+      }, message => {
+        setError(message);
+        setImporting(false);
+      });
+    }
     const wanted = sceneFromSearch();
     if (wanted === "loaded" || wanted === "reviewed") {
       void loadDemo(wanted);
     }
-  }, [loadDemo]);
+  }, [loadDemo, loadBuffer, importing]);
 
   const attachFromPage = useCallback((nextGlyphs: GlyphBox[]) => {
     const reviewed = reviewFromGlyphs(nextGlyphs, jobTargetRef.current);
@@ -390,7 +409,7 @@ export default function StudioApp() {
               validity: typeof review.validity === "number" ? review.validity : pair.validity || current?.validity || 0,
               evidence: typeof review.evidence === "number" ? review.evidence : pair.evidence || current?.evidence || 0,
               hierarchy: review.hierarchy ?? current?.hierarchy,
-              dimensions: review.hierarchy ? dimensionsFromHierarchy(review.hierarchy) : current?.dimensions,
+              dimensions: review.hierarchy ? dimensionsFromHierarchy(review.hierarchy) : current?.dimensions ?? [],
               telemetry: review.telemetry ?? current?.telemetry,
               suggestions: (review.suggestions ?? []).map((item) => ({
                 id: item.id ?? crypto.randomUUID(),
@@ -410,6 +429,13 @@ export default function StudioApp() {
     }
     setReading(false);
   }
+
+  useEffect(() => {
+    if (autoReview.current && resumeText.trim() && glyphs.length) {
+      autoReview.current = false;
+      void onReview();
+    }
+  }, [resumeText, glyphs]);
 
   function onDraw(box: PageBox) {
     const id = `mark-${markRef.current}`;
@@ -489,6 +515,8 @@ export default function StudioApp() {
   const targeted = hasJobTarget(jobTarget);
   const jobLabel = targeted ? jobTargetLabel(jobTarget) : "Target a job";
 
+  if (importing) return <main className="studio"><p role="status">Opening your resume from JobOS…</p></main>;
+
   return (
     <ReviewStudio
       scene={scene}
@@ -541,7 +569,7 @@ export default function StudioApp() {
         setSelected((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
       }}
       onZoomDelta={(delta) => setZoom((value) => Math.min(1.45, Math.max(0.75, value + delta)))}
-      onReview={() => void onReview()}
+      onReview={() => { if (!autoReview.current) void onReview(); }}
       onDrawModeToggle={() => setDrawMode((value) => !value)}
       onDraft={setDraft}
       onSend={onSend}

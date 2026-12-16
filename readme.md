@@ -124,3 +124,16 @@ Official TypeSafe env name is `TYPESAFE_API_KEY` ([SDK ENV](https://docs.typesaf
 - Plan: [`docs/superpowers/plans/2026-09-17-jevsume-plan.md`](docs/superpowers/plans/2026-09-17-jevsume-plan.md)
 - MCP skill: [`skills/jevsume-resume/SKILL.md`](skills/jevsume-resume/SKILL.md)
 - Local MCP (npx): [`docs/mcp-local.md`](docs/mcp-local.md)
+
+### JobOS import
+
+Before building the studio, set `VITE_JOBOS_ORIGINS` to a comma-separated
+list of trusted JobOS browser origins, including scheme and port, without
+paths or trailing slashes. For example, use `http://127.0.0.1:8787` locally.
+An empty list disables automatic imports. Only allow sites authorized to
+start reviews. Deploy this build before configuring the Hub's `PROSUME_URL`
+to point to this site's origin.
+
+The studio accepts one PDF up to 8 MiB from the matching opener on
+`/review` within 30 seconds. The browser renders the PDF locally and
+sends extracted text through the normal review and storage pipeline.
