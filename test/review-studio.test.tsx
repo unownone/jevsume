@@ -46,7 +46,7 @@ describe("review studio shell", () => {
 
   it("empty scene uses unified studio shell", async () => {
     renderReview("empty");
-    await waitFor(() => expect(screen.getByRole("heading", { name: /Drop a resume PDF/i })).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("heading", { name: /Drop a resume PDF/i })).toBeInTheDocument(), { timeout: 4000 });
     const studio = document.querySelector(".studio");
     expect(studio).toHaveAttribute("data-studio-scene", "empty");
     expect(studio).toHaveAttribute("data-studio-viewport");

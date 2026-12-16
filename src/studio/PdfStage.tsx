@@ -51,6 +51,7 @@ export function PdfStage({
         setPdf(document);
         setPageCount(document.numPages);
         const extracted = await collectDocument(document);
+        if (cancelled) return;
         onGlyphs(extracted.glyphs);
         onDocument?.(extracted);
       })
