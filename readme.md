@@ -127,7 +127,8 @@ Official TypeSafe env name is `TYPESAFE_API_KEY` ([SDK ENV](https://docs.typesaf
 
 ### JobOS import
 
-Before building the studio, set `VITE_JOBOS_ORIGINS` to a comma-separated
+The hosted studio at `https://resume.ikr.one` defaults to allowing only
+`https://jobs.ikr.one`. To override this or configure another deployment, set `VITE_JOBOS_ORIGINS` to a comma-separated
 list of trusted JobOS browser origins, including scheme and port, without
 paths or trailing slashes. For example, use `http://127.0.0.1:8787` locally.
 An empty list disables automatic imports. Only allow sites authorized to

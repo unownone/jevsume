@@ -6,7 +6,8 @@ export function receiveResume(
   const origin = params.get("jobos");
   const id = params.get("id");
   const sender = window.opener;
-  const allowed = (import.meta.env.VITE_JOBOS_ORIGINS || "").split(",").map((s: string) => s.trim());
+  const hosted = location.origin === "https://resume.ikr.one" ? "https://jobs.ikr.one" : "";
+  const allowed = (import.meta.env.VITE_JOBOS_ORIGINS ?? hosted).split(",").map((s: string) => s.trim());
   function release() {
     history.replaceState(history.state, "", location.pathname + location.search);
     window.opener = null;
