@@ -11,6 +11,7 @@
       "/api/*",
       "/mcp",
       "/",
+      "/favicon.ico",
       "/review",
       "/review/",
       "/agents",

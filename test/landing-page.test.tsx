@@ -61,6 +61,9 @@ describe("landing page UAT", () => {
     expect(githubLinks.some((link) => link.getAttribute("href") === "https://github.com/unownone/jevsume")).toBe(
       true,
     );
+    expect(screen.getByRole("link", { name: "jobOS" })).toHaveAttribute("href", "https://jobs.ikr.one/");
+    expect(screen.getByRole("link", { name: "Resume AI" })).toHaveAttribute("href", "https://resumes.ikr.one/");
+    expect(screen.getByRole("link", { name: "Hire a Cat" })).toHaveAttribute("href", "https://hire-a-cat.com/");
   });
 
   it("applies reduced-motion fallbacks for landing scroll reveal", () => {

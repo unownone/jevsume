@@ -10,7 +10,10 @@ import {
   AUTHOR_URL,
   GITHUB_PROFILE_URL,
   GITHUB_REPO_URL,
+  HIRE_A_CAT_URL,
+  JOBOS_URL,
   MCP_PATH,
+  RESUME_AI_URL,
   SPONSOR_URL,
 } from "../src/lib/site-links.ts";
 
@@ -27,6 +30,9 @@ describe("site footer links", () => {
     expect(AGENTS_PATH).toBe("/agents");
     expect(AUTHOR_NAME).toBe("Imon Kalyan Roy");
     expect(AUTHOR_URL).toBe("https://ikr.one/");
+    expect(JOBOS_URL).toBe("https://jobs.ikr.one/");
+    expect(RESUME_AI_URL).toBe("https://resumes.ikr.one/");
+    expect(HIRE_A_CAT_URL).toBe("https://hire-a-cat.com/");
   });
 
   it("shows Made with love by ikr.one and a GitHub repository link", () => {
@@ -38,5 +44,22 @@ describe("site footer links", () => {
     expect(githubLinks.some((link) => link.getAttribute("href") === "https://github.com/unownone/jevsume")).toBe(
       true,
     );
+  });
+
+  it("links to the owner's other sites with followed anchors", () => {
+    render(<SiteFooter />);
+    const sites = [
+      ["jobOS", "https://jobs.ikr.one/"],
+      ["Resume AI", "https://resumes.ikr.one/"],
+      ["Hire a Cat", "https://hire-a-cat.com/"],
+    ] as const;
+    const author = screen.getByRole("link", { name: "ikr.one" });
+    expect(author).toHaveAttribute("href", "https://ikr.one/");
+    expect(author.getAttribute("rel") ?? "").not.toContain("nofollow");
+    for (const [name, href] of sites) {
+      const links = screen.getAllByRole("link", { name });
+      expect(links.some((link) => link.getAttribute("href") === href)).toBe(true);
+      expect(links.every((link) => !link.getAttribute("rel")?.includes("nofollow"))).toBe(true);
+    }
   });
 });

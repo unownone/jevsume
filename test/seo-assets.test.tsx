@@ -41,11 +41,16 @@ describe("search metadata and crawl files", () => {
     expect(html).toContain('<meta name="twitter:title" content="Pro-sume — resume review with Jev" />');
     expect(html).toContain('<meta name="twitter:image" content="https://resume.ikr.one/og-image.png" />');
     expect(html).toContain('<meta name="twitter:image:alt" content="Pro-sume logo with the line Review resume using Jev" />');
+    expect(html).toContain('<link rel="icon" href="/favicon.ico" sizes="any" />');
     expect(html).toContain('href="https://resume.ikr.one/favicon.svg"');
     expect(html).toContain('href="https://resume.ikr.one/apple-touch-icon.png"');
     expect(html).toContain('href="https://ikr.one/"');
     expect(html).toContain("Made with love by");
     expect(html).toContain("https://github.com/unownone/jevsume");
+    expect(html).toContain('href="https://jobs.ikr.one/"');
+    expect(html).toContain('href="https://resumes.ikr.one/"');
+    expect(html).toContain('href="https://hire-a-cat.com/"');
+    expect(html).not.toContain("nofollow");
     expect(html).toContain("Imon Kalyan Roy");
     expect(html).toContain("application/ld+json");
     expect(html).toContain('"@type": "WebApplication"');

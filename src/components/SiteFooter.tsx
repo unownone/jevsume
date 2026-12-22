@@ -3,7 +3,10 @@ import {
   AGENTS_PATH,
   AUTHOR_URL,
   GITHUB_REPO_URL,
+  HIRE_A_CAT_URL,
+  JOBOS_URL,
   MCP_PATH,
+  RESUME_AI_URL,
   SPONSOR_URL,
 } from "../lib/site-links.ts";
 
@@ -32,6 +35,17 @@ export function SiteFooter() {
         {" · "}
         Pro-sume™ {new Date().getFullYear()}
       </p>
+      <nav className="site-footer-links flex flex-wrap gap-3 text-sm" aria-label="Other sites">
+        <a href={JOBOS_URL} onClick={() => trackClick("/jobos")}>
+          jobOS
+        </a>
+        <a href={RESUME_AI_URL} onClick={() => trackClick("/resume-ai")}>
+          Resume AI
+        </a>
+        <a href={HIRE_A_CAT_URL} onClick={() => trackClick("/hire-a-cat")}>
+          Hire a Cat
+        </a>
+      </nav>
       <nav className="site-footer-links flex flex-wrap gap-3 text-sm" aria-label="Project">
         <a
           href={GITHUB_REPO_URL}
