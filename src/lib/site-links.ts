@@ -1,3 +1,6 @@
+export const SITE_ORIGIN = "https://resume.ikr.one";
+export const AUTHOR_NAME = "Imon Kalyan Roy";
+export const AUTHOR_URL = "https://ikr.one/";
 export const GITHUB_REPO_URL = "https://github.com/unownone/jevsume";
 export const GITHUB_PROFILE_URL = "https://github.com/unownone";
 export const SPONSOR_URL = "https://github.com/sponsors/unownone";

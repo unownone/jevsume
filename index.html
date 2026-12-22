@@ -9,17 +9,55 @@
       name="description"
       content="Drop a resume, pick a job lens, and read typed JevScore findings. Hosted MCP at /mcp with no API key."
     />
+    <meta name="author" content="Imon Kalyan Roy" />
+    <link rel="canonical" href="https://resume.ikr.one/" />
+    <link rel="author" href="https://ikr.one/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pro-sume" />
+    <meta property="og:url" content="https://resume.ikr.one/" />
     <meta property="og:title" content="Pro-sume — resume review with Jev" />
     <meta
       property="og:description"
       content="Drop a resume, pick a job lens, and read typed JevScore findings. Hosted MCP at /mcp with no API key."
     />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="https://resume.ikr.one/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="/og-image.png" />
+    <meta name="twitter:title" content="Pro-sume — resume review with Jev" />
+    <meta
+      name="twitter:description"
+      content="Drop a resume, pick a job lens, and read typed JevScore findings. Hosted MCP at /mcp with no API key."
+    />
+    <meta name="twitter:image" content="https://resume.ikr.one/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Pro-sume",
+        "alternateName": "Prosume",
+        "url": "https://resume.ikr.one/",
+        "description": "Drop a resume, pick a job lens, and read typed JevScore findings. Hosted MCP at /mcp with no API key.",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "image": "https://resume.ikr.one/og-image.png",
+        "author": {
+          "@type": "Person",
+          "name": "Imon Kalyan Roy",
+          "url": "https://ikr.one/"
+        },
+        "creator": {
+          "@type": "Person",
+          "name": "Imon Kalyan Roy",
+          "url": "https://ikr.one/"
+        },
+        "sameAs": [
+          "https://ikr.one/projects/prosume/",
+          "https://github.com/unownone/jevsume"
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -28,7 +66,14 @@
     />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <p>
+        Pro-sume is a resume review tool. Made with love by
+        <a href="https://ikr.one/">ikr.one</a>.
+        Source on
+        <a href="https://github.com/unownone/jevsume">GitHub</a>.
+      </p>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -2,6 +2,8 @@
 
 ATS-friendly resume review powered by **Jev** (TypeSafe System One). The frontend extracts resume text the way a parser would, then a Cloudflare Worker runs typed JEV questions and composes a **JevScore**.
 
+Hosted at [resume.ikr.one](https://resume.ikr.one/). Made with love by [ikr.one](https://ikr.one/). Source on [GitHub](https://github.com/unownone/jevsume).
+
 Two modes:
 
 - **General review** — wording, conciseness, structure, metrics, ATS parseability.
