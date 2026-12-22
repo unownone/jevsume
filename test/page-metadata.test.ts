@@ -30,6 +30,10 @@ describe("public page metadata", () => {
     expect(review).toContain('"url": "https://resume.ikr.one/review"');
     expect(review).toContain("Made with love by");
     expect(review).toContain("https://github.com/unownone/jevsume");
+    expect(review).toContain("https://jobs.ikr.one/");
+    expect(review).toContain("https://resumes.ikr.one/");
+    expect(review).toContain("https://hire-a-cat.com/");
+    expect(review).toContain('<link rel="icon" href="/favicon.ico" sizes="any" />');
 
     const agents = rewriteHtmlMetadata(shell, "/agents");
     expect(agents).toContain("<title>MCP &amp; agents — Pro-sume</title>");

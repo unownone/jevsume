@@ -1,6 +1,9 @@
 export { SITE_ORIGIN } from "../../shared/page-metadata.ts";
 export const AUTHOR_NAME = "Imon Kalyan Roy";
 export const AUTHOR_URL = "https://ikr.one/";
+export const JOBOS_URL = "https://jobs.ikr.one/";
+export const RESUME_AI_URL = "https://resumes.ikr.one/";
+export const HIRE_A_CAT_URL = "https://hire-a-cat.com/";
 export const GITHUB_REPO_URL = "https://github.com/unownone/jevsume";
 export const GITHUB_PROFILE_URL = "https://github.com/unownone";
 export const SPONSOR_URL = "https://github.com/sponsors/unownone";
