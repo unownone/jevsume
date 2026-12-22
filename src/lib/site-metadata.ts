@@ -1,53 +1,15 @@
-import { SITE_ROUTES, type SiteRouteId } from "./routes.ts";
-import { SITE_ORIGIN } from "./site-links.ts";
+import type { SiteRouteId } from "./routes.ts";
+import {
+  canonicalUrlForPath,
+  metadataForRoute as metadataForPageRoute,
+  type PageMetadata,
+} from "../../shared/page-metadata.ts";
 
-export type PageMetadata = {
-  title: string;
-  description: string;
-  ogTitle: string;
-  canonicalPath: string;
-};
-
-const DEFAULT: PageMetadata = {
-  title: "Pro-sume — resume review with Jev",
-  description:
-    "Drop a resume, pick a job lens, and read typed JevScore findings on the page. Hosted MCP available without an API key.",
-  ogTitle: "Pro-sume — resume review with Jev",
-  canonicalPath: SITE_ROUTES.landing,
-};
-
-const BY_ROUTE: Partial<Record<SiteRouteId, PageMetadata>> = {
-  landing: DEFAULT,
-  review: {
-    title: "Review studio — Pro-sume",
-    description: "PDF-first resume review studio. Jev returns scores and notes; the UI keeps them on the page.",
-    ogTitle: "Review studio — Pro-sume",
-    canonicalPath: SITE_ROUTES.review,
-  },
-  agents: {
-    title: "MCP & agents — Pro-sume",
-    description:
-      "Connect Claude, Cursor, Codex, or any MCP client to hosted /mcp (no key) or local npx with your TypeSafe key.",
-    ogTitle: "MCP setup — Pro-sume",
-    canonicalPath: SITE_ROUTES.agents,
-  },
-  classic: {
-    title: "Classic review — Pro-sume",
-    description: "Text-first resume review with marked lines and Jev notes.",
-    ogTitle: "Classic review — Pro-sume",
-    canonicalPath: SITE_ROUTES.classic,
-  },
-};
-
-export function canonicalUrlForPath(path: string): string {
-  if (path === "/" || path === "") {
-    return `${SITE_ORIGIN}/`;
-  }
-  return `${SITE_ORIGIN}${path.startsWith("/") ? path : `/${path}`}`;
-}
+export type { PageMetadata };
+export { canonicalUrlForPath };
 
 export function metadataForRoute(route: SiteRouteId): PageMetadata {
-  return BY_ROUTE[route] ?? DEFAULT;
+  return metadataForPageRoute(route);
 }
 
 function upsertMeta(selector: string, attributes: Record<string, string>, content: string): void {
@@ -86,5 +48,7 @@ export function applyPageMetadata(meta: PageMetadata): void {
   upsertMeta('meta[property="og:title"]', { property: "og:title" }, meta.ogTitle);
   upsertMeta('meta[property="og:description"]', { property: "og:description" }, meta.description);
   upsertMeta('meta[property="og:url"]', { property: "og:url" }, canonicalUrl);
+  upsertMeta('meta[name="twitter:title"]', { name: "twitter:title" }, meta.ogTitle);
+  upsertMeta('meta[name="twitter:description"]', { name: "twitter:description" }, meta.description);
   upsertCanonical(canonicalUrl);
 }
