@@ -2,6 +2,8 @@
 
 ATS-friendly resume review powered by **Jev** (TypeSafe System One). The frontend extracts resume text the way a parser would, then a Cloudflare Worker runs typed JEV questions and composes a **JevScore**.
 
+Hosted at [resume.ikr.one](https://resume.ikr.one/). Made with love by [ikr.one](https://ikr.one/). Source on [GitHub](https://github.com/unownone/jevsume).
+
 Two modes:
 
 - **General review** — wording, conciseness, structure, metrics, ATS parseability.
@@ -97,7 +99,7 @@ npx wrangler deploy
 
 Git deploys (Workers Builds) auto-provision the D1 database named `jevsume` because `database_id` is omitted. Apply migrations once after the first successful deploy.
 
-`wrangler.jsonc` uses Workers static assets + SPA fallback, `run_worker_first: ["/api/*", "/mcp"]`, `compatibility_date: 2026-09-17`, `nodejs_compat`, observability, a D1 binding `DB` (`jevsume`), a KV binding `VISITORS` for the visitor counter, and an Analytics Engine dataset `website_events` (`ANALYTICS`). Schema lives in [`migrations/0001_init.sql`](migrations/0001_init.sql).
+`wrangler.jsonc` uses Workers static assets + SPA fallback, `run_worker_first` for `/api/*`, `/mcp`, and the public HTML routes `/`, `/review`, `/agents`, and `/classic`, `compatibility_date: 2026-09-17`, `nodejs_compat`, observability, a D1 binding `DB` (`jevsume`), a KV binding `VISITORS` for the visitor counter, an `ASSETS` binding for the SPA shell, and an Analytics Engine dataset `website_events` (`ANALYTICS`). Schema lives in [`migrations/0001_init.sql`](migrations/0001_init.sql).
 
 Website events are fire-and-forget `writeDataPoint()` calls. Each point is `blobs: [event_type, page, country]`, `doubles: [1]`, `indexes: [event_id]`. The Worker records a `pageview` for every `/api/*` request and accepts client events at `POST /api/events` (`pageview` on load, `click` on review / upload / demo / persona). Query with the Analytics Engine SQL API against `website_events`.
 

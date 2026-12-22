@@ -1,7 +1,7 @@
 import { trackClick } from "../lib/events.ts";
 import {
   AGENTS_PATH,
-  GITHUB_PROFILE_URL,
+  AUTHOR_URL,
   GITHUB_REPO_URL,
   MCP_PATH,
   SPONSOR_URL,
@@ -11,14 +11,23 @@ export function SiteFooter() {
   return (
     <footer className="site-footer border-t border-border/60 bg-background/80 px-4 py-6 md:px-6">
       <p className="site-footer-credit text-sm text-muted-foreground">
-        Made by{" "}
+        Made with love by{" "}
         <a
-          href={GITHUB_PROFILE_URL}
+          href={AUTHOR_URL}
           target="_blank"
           rel="noreferrer"
-          onClick={() => trackClick("/github-profile")}
+          onClick={() => trackClick("/author-site")}
         >
-          UnownOne
+          ikr.one
+        </a>
+        {" · "}
+        <a
+          href={GITHUB_REPO_URL}
+          target="_blank"
+          rel="noreferrer"
+          onClick={() => trackClick("/github")}
+        >
+          GitHub
         </a>
         {" · "}
         Pro-sume™ {new Date().getFullYear()}

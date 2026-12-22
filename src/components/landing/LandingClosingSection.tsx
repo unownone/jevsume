@@ -5,7 +5,7 @@ import { LANDING_CARD_INTERACTION } from "@/components/landing/landing-motion.ts
 import { landingCopy } from "@/lib/site-copy.ts";
 import { trackClick } from "@/lib/events.ts";
 import { sitePath } from "@/lib/routes.ts";
-import { GITHUB_REPO_URL } from "@/lib/site-links.ts";
+import { AUTHOR_URL, GITHUB_REPO_URL } from "@/lib/site-links.ts";
 import { cn } from "@/lib/utils.ts";
 
 export function LandingClosingSection() {
@@ -29,7 +29,10 @@ export function LandingClosingSection() {
         <a className="text-primary underline-offset-4 hover:underline" href={GITHUB_REPO_URL} target="_blank" rel="noreferrer">
           GitHub
         </a>
-        . Pro-sume™ {new Date().getFullYear()} · Made by UnownOne
+        . Pro-sume™ {new Date().getFullYear()} · Made with love by{" "}
+        <a className="text-primary underline-offset-4 hover:underline" href={AUTHOR_URL} target="_blank" rel="noreferrer">
+          ikr.one
+        </a>
       </p>
     </LandingReveal>
   );

@@ -53,6 +53,14 @@ describe("landing page UAT", () => {
     expect(screen.getByRole("heading", { name: landingCopy.pipelineTitle })).toBeInTheDocument();
     expect(screen.getByText(landingCopy.integrationWebTitle)).toBeInTheDocument();
     expect(screen.getByText(landingCopy.proofCards[0].title)).toBeInTheDocument();
+    expect(screen.getAllByText(/Made with love by/i).length).toBeGreaterThan(0);
+    const authorLinks = screen.getAllByRole("link", { name: "ikr.one" });
+    expect(authorLinks.length).toBeGreaterThan(0);
+    expect(authorLinks.every((link) => link.getAttribute("href") === "https://ikr.one/")).toBe(true);
+    const githubLinks = screen.getAllByRole("link", { name: /GitHub/i });
+    expect(githubLinks.some((link) => link.getAttribute("href") === "https://github.com/unownone/jevsume")).toBe(
+      true,
+    );
   });
 
   it("applies reduced-motion fallbacks for landing scroll reveal", () => {

@@ -27,6 +27,7 @@
     "test/design-tokens.test.ts",
     "test/site-app-lazy.test.ts",
     "test/review-studio-copy.test.ts",
-    "test/review-studio-viewport.test.ts"
+    "test/review-studio-viewport.test.ts",
+    "test/page-metadata.test.ts"
   ]
 }
